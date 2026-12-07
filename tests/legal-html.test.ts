@@ -417,12 +417,15 @@ describe('Legal HTML content validation', () => {
             },
             'consultation-sharing': {
                 latest: { en: 'English' },
+                v1: { en: 'English' },
             },
             'consultation-terms': {
                 latest: { en: 'English' },
+                v1: { en: 'English' },
             },
             'consultation-privacy': {
                 latest: { en: 'English' },
+                v1: { en: 'English' },
             },
         };
 

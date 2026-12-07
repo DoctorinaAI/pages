@@ -39,13 +39,16 @@
             latest: { en: 'English', es: 'Español', ru: 'Русский' }
         },
         'consultation-sharing': {
-            latest: { en: 'English' }
+            latest: { en: 'English' },
+            v1: { en: 'English' }
         },
         'consultation-terms': {
-            latest: { en: 'English' }
+            latest: { en: 'English' },
+            v1: { en: 'English' }
         },
         'consultation-privacy': {
-            latest: { en: 'English' }
+            latest: { en: 'English' },
+            v1: { en: 'English' }
         }
     };
 

@@ -26,6 +26,14 @@ That's it. The script auto-initializes, detects the user's language, and loads t
 
 The doctor consultation documents are linked from the consent under the Purchase button of the consultation paywall in the Doctorina app.
 
+## Versions
+
+Content lives in `content/<doc>/<version>/<locale>.html`. Besides `latest`, a document can have numbered versions (`v1`, `v2`, …). A page shows `latest` unless `?version=` or `data-version` names another one, for example `/legal/consultation-terms?version=v1`.
+
+A published numbered version is never edited. To change a document, add the next version folder, register it in `CATALOG` in `legal.js` (and in the mirror in `tests/legal-html.test.ts`), update `latest` to match, and link the new version wherever the old one was linked.
+
+The doctor consultation documents follow this strictly: each paid consultation records which consent the patient saw, and that consent links each document with `?version=v1`. A change to one of them is a new version folder plus a new link in the app's consent (`doctor.consultation_consent` in DoctorinaAI/doctorina). Until that consent ships (DoctorinaAI/doctorina#6542 merged and released), `v1` may still change, since no purchase refers to it yet.
+
 ## Configuration
 
 All configuration is done through `data-` attributes on the target element:
