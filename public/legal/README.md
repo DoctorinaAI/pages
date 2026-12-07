@@ -1,6 +1,6 @@
 # Legal Document Embed Script
 
-A lightweight script that loads Doctorina legal documents (Terms, Privacy Policy, Cookie Policy) into any webpage. Works on both same-origin pages and third-party sites.
+A lightweight script that loads Doctorina legal documents (Terms, Privacy Policy, Cookie Policy and the doctor consultation documents) into any webpage. Works on both same-origin pages and third-party sites.
 
 ## Quick Start
 
@@ -15,11 +15,16 @@ That's it. The script auto-initializes, detects the user's language, and loads t
 
 ## Available Documents
 
-| Document       | `data-legal` value |
-| -------------- | ------------------ |
-| Terms of Use   | `terms`            |
-| Privacy Policy | `privacy`          |
-| Cookie Policy | `cookies`          |
+| Document                           | `data-legal` value     | Page                          |
+| ---------------------------------- | ---------------------- | ----------------------------- |
+| Terms of Use                       | `terms`                | `/legal/terms`                |
+| Privacy Policy                     | `privacy`              | `/legal/privacy`              |
+| Cookie Policy                      | `cookies`              | `/legal/cookies`              |
+| Doctor Consultation: What’s Shared | `consultation-sharing` | `/legal/consultation-sharing` |
+| Doctor Consultation Terms          | `consultation-terms`   | `/legal/consultation-terms`   |
+| Doctor Consultation Privacy Notice | `consultation-privacy` | `/legal/consultation-privacy` |
+
+The doctor consultation documents are linked from the consent under the Purchase button of the consultation paywall in the Doctorina app.
 
 ## Configuration
 
@@ -36,7 +41,7 @@ All configuration is done through `data-` attributes on the target element:
 
 | Attribute      | Description                                                   | Default       |
 | -------------- | ------------------------------------------------------------- | ------------- |
-| `data-legal`   | **Required.** Document type: `terms`, `privacy`, or `cookies` | —             |
+| `data-legal`   | **Required.** Document type, one of the values in [Available Documents](#available-documents) | —             |
 | `data-version` | Document version: `latest`, `v1`, etc.                        | `latest`      |
 | `data-locale`  | Language code: `en`, `es`, etc.                               | Auto-detected |
 | `data-variant` | Platform variant (e.g. `apple`)                               | Auto-detected |

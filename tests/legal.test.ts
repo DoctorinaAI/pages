@@ -544,6 +544,30 @@ describe('legal.js', () => {
       expect(url).toContain('/legal/content/privacy/latest/');
     });
 
+    it('should navigate to a hyphenated document via #legal/consultation-terms', async () => {
+      document.body.innerHTML = '<div data-legal="consultation-sharing" data-version="latest"></div>';
+      const fetchMock = mockFetch(
+        '<h1>What’s shared</h1><a href="#legal/consultation-terms">Consultation Terms</a>',
+      );
+      global.fetch = fetchMock;
+
+      loadScript();
+      await flushPromises();
+
+      expect(fetchMock.mock.calls[0][0] as string).toContain('/legal/content/consultation-sharing/latest/');
+
+      fetchMock.mockClear();
+      fetchMock.mockResolvedValue({ ok: true, text: () => Promise.resolve('<h1>Terms</h1>') });
+
+      const link = document.querySelector('a[href="#legal/consultation-terms"]') as HTMLElement;
+      link.click();
+      await flushPromises();
+
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      const url = fetchMock.mock.calls[0][0] as string;
+      expect(url).toContain('/legal/content/consultation-terms/latest/');
+    });
+
     it('should handle #legal/ links with query params', async () => {
       document.body.innerHTML = '<div data-legal="privacy" data-version="latest"></div>';
       const fetchMock = mockFetch(
@@ -785,6 +809,9 @@ describe('legal.js', () => {
 
 describe('HTML content files', () => {
   const expectedFiles = [
+    'consultation-privacy/latest/en.html',
+    'consultation-sharing/latest/en.html',
+    'consultation-terms/latest/en.html',
     'cookies/latest/en.html',
     'cookies/latest/es.html',
     'privacy/latest/en.html',
@@ -842,6 +869,9 @@ describe('legal page HTML files', () => {
     { path: 'pages/legal/terms/index.html', doc: 'terms' },
     { path: 'pages/legal/privacy/index.html', doc: 'privacy' },
     { path: 'pages/legal/cookies/index.html', doc: 'cookies' },
+    { path: 'pages/legal/consultation-sharing/index.html', doc: 'consultation-sharing' },
+    { path: 'pages/legal/consultation-terms/index.html', doc: 'consultation-terms' },
+    { path: 'pages/legal/consultation-privacy/index.html', doc: 'consultation-privacy' },
   ];
 
   it.each(pages)('$doc page should reference legal.js', ({ path: p }) => {
