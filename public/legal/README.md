@@ -15,14 +15,14 @@ That's it. The script auto-initializes, detects the user's language, and loads t
 
 ## Available Documents
 
-| Document                           | `data-legal` value     | Page                          |
-| ---------------------------------- | ---------------------- | ----------------------------- |
-| Terms of Use                       | `terms`                | `/legal/terms`                |
-| Privacy Policy                     | `privacy`              | `/legal/privacy`              |
-| Cookie Policy                      | `cookies`              | `/legal/cookies`              |
-| Doctor Consultation: What’s Shared | `consultation-sharing` | `/legal/consultation-sharing` |
-| Doctor Consultation Terms          | `consultation-terms`   | `/legal/consultation-terms`   |
-| Doctor Consultation Privacy Notice | `consultation-privacy` | `/legal/consultation-privacy` |
+| Document                                | `data-legal` value     | Page                          |
+| --------------------------------------- | ---------------------- | ----------------------------- |
+| Terms of Use                            | `terms`                | `/legal/terms`                |
+| Privacy Policy                          | `privacy`              | `/legal/privacy`              |
+| Cookie Policy                           | `cookies`              | `/legal/cookies`              |
+| Doctor Consultation: What’s Shared      | `consultation-sharing` | `/legal/consultation-sharing` |
+| Terms of the Remote Doctor Consultation | `consultation-terms`   | `/legal/consultation-terms`   |
+| Doctor Consultation Privacy Notice      | `consultation-privacy` | `/legal/consultation-privacy` |
 
 The doctor consultation documents are linked from the consent under the Purchase button of the consultation paywall in the Doctorina app.
 
