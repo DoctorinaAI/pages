@@ -357,6 +357,22 @@ describe('legal.js', () => {
       const url = (global.fetch as any).mock.calls[0][0] as string;
       expect(url).toContain('/terms/v1/');
     });
+
+    // The app's consultation consent links these documents with ?version=v1
+    it.each(['consultation-sharing', 'consultation-terms', 'consultation-privacy'])(
+      'should load %s v1 from ?version=v1',
+      async (doc) => {
+        (window as any).location.search = '?version=v1';
+        document.body.innerHTML = `<div data-legal="${doc}" data-version="latest"></div>`;
+        global.fetch = mockFetch('<h1>Consultation v1</h1>');
+
+        loadScript();
+        await flushPromises();
+
+        const url = (global.fetch as any).mock.calls[0][0] as string;
+        expect(url).toContain(`/legal/content/${doc}/v1/en.html`);
+      },
+    );
   });
 
   // ── Variant handling ─────────────────────────────────────────────
@@ -542,6 +558,30 @@ describe('legal.js', () => {
       expect(fetchMock).toHaveBeenCalledTimes(1);
       const url = fetchMock.mock.calls[0][0] as string;
       expect(url).toContain('/legal/content/privacy/latest/');
+    });
+
+    it('should navigate to a hyphenated document via #legal/consultation-terms', async () => {
+      document.body.innerHTML = '<div data-legal="consultation-sharing" data-version="latest"></div>';
+      const fetchMock = mockFetch(
+        '<h1>What’s shared</h1><a href="#legal/consultation-terms">Consultation Terms</a>',
+      );
+      global.fetch = fetchMock;
+
+      loadScript();
+      await flushPromises();
+
+      expect(fetchMock.mock.calls[0][0] as string).toContain('/legal/content/consultation-sharing/latest/');
+
+      fetchMock.mockClear();
+      fetchMock.mockResolvedValue({ ok: true, text: () => Promise.resolve('<h1>Terms</h1>') });
+
+      const link = document.querySelector('a[href="#legal/consultation-terms"]') as HTMLElement;
+      link.click();
+      await flushPromises();
+
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      const url = fetchMock.mock.calls[0][0] as string;
+      expect(url).toContain('/legal/content/consultation-terms/latest/');
     });
 
     it('should handle #legal/ links with query params', async () => {
@@ -785,6 +825,12 @@ describe('legal.js', () => {
 
 describe('HTML content files', () => {
   const expectedFiles = [
+    'consultation-privacy/latest/en.html',
+    'consultation-privacy/v1/en.html',
+    'consultation-sharing/latest/en.html',
+    'consultation-sharing/v1/en.html',
+    'consultation-terms/latest/en.html',
+    'consultation-terms/v1/en.html',
     'cookies/latest/en.html',
     'cookies/latest/es.html',
     'privacy/latest/en.html',
@@ -842,6 +888,9 @@ describe('legal page HTML files', () => {
     { path: 'pages/legal/terms/index.html', doc: 'terms' },
     { path: 'pages/legal/privacy/index.html', doc: 'privacy' },
     { path: 'pages/legal/cookies/index.html', doc: 'cookies' },
+    { path: 'pages/legal/consultation-sharing/index.html', doc: 'consultation-sharing' },
+    { path: 'pages/legal/consultation-terms/index.html', doc: 'consultation-terms' },
+    { path: 'pages/legal/consultation-privacy/index.html', doc: 'consultation-privacy' },
   ];
 
   it.each(pages)('$doc page should reference legal.js', ({ path: p }) => {

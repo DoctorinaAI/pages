@@ -1,6 +1,6 @@
 # Legal Document Embed Script
 
-A lightweight script that loads Doctorina legal documents (Terms, Privacy Policy, Cookie Policy) into any webpage. Works on both same-origin pages and third-party sites.
+A lightweight script that loads Doctorina legal documents (Terms, Privacy Policy, Cookie Policy and the doctor consultation documents) into any webpage. Works on both same-origin pages and third-party sites.
 
 ## Quick Start
 
@@ -15,11 +15,24 @@ That's it. The script auto-initializes, detects the user's language, and loads t
 
 ## Available Documents
 
-| Document       | `data-legal` value |
-| -------------- | ------------------ |
-| Terms of Use   | `terms`            |
-| Privacy Policy | `privacy`          |
-| Cookie Policy | `cookies`          |
+| Document                                | `data-legal` value     | Page                          |
+| --------------------------------------- | ---------------------- | ----------------------------- |
+| Terms of Use                            | `terms`                | `/legal/terms`                |
+| Privacy Policy                          | `privacy`              | `/legal/privacy`              |
+| Cookie Policy                           | `cookies`              | `/legal/cookies`              |
+| Doctor Consultation: What’s Shared      | `consultation-sharing` | `/legal/consultation-sharing` |
+| Terms of the Remote Doctor Consultation | `consultation-terms`   | `/legal/consultation-terms`   |
+| Doctor Consultation Privacy Notice      | `consultation-privacy` | `/legal/consultation-privacy` |
+
+The doctor consultation documents are linked from the consent under the Purchase button of the consultation paywall in the Doctorina app.
+
+## Versions
+
+Content lives in `content/<doc>/<version>/<locale>.html`. Besides `latest`, a document can have numbered versions (`v1`, `v2`, …). A page shows `latest` unless `?version=` or `data-version` names another one, for example `/legal/consultation-terms?version=v1`.
+
+A published numbered version is never edited. To change a document, add the next version folder, register it in `CATALOG` in `legal.js` (and in the mirror in `tests/legal-html.test.ts`), update `latest` to match, and link the new version wherever the old one was linked.
+
+The doctor consultation documents follow this strictly: each paid consultation records which consent the patient saw, and that consent links each document with `?version=v1`. A change to one of them is a new version folder plus a new link in the app's consent (`doctor.consultation_consent` in DoctorinaAI/doctorina). Until that consent ships (DoctorinaAI/doctorina#6542 merged and released), `v1` may still change, since no purchase refers to it yet.
 
 ## Configuration
 
@@ -36,7 +49,7 @@ All configuration is done through `data-` attributes on the target element:
 
 | Attribute      | Description                                                   | Default       |
 | -------------- | ------------------------------------------------------------- | ------------- |
-| `data-legal`   | **Required.** Document type: `terms`, `privacy`, or `cookies` | —             |
+| `data-legal`   | **Required.** Document type, one of the values in [Available Documents](#available-documents) | —             |
 | `data-version` | Document version: `latest`, `v1`, etc.                        | `latest`      |
 | `data-locale`  | Language code: `en`, `es`, etc.                               | Auto-detected |
 | `data-variant` | Platform variant (e.g. `apple`)                               | Auto-detected |

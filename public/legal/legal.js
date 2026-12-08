@@ -1,6 +1,7 @@
 /**
  * Doctorina Legal Document Embed Script
- * Loads legal documents (terms, privacy, cookies) into a target element.
+ * Loads legal documents (terms, privacy, cookies, doctor consultation documents)
+ * into a target element.
  *
  * Usage (declarative — just two lines):
  *   <div data-legal="privacy" data-version="latest"></div>
@@ -36,6 +37,18 @@
         },
         cookies: {
             latest: { en: 'English', es: 'Español', ru: 'Русский' }
+        },
+        'consultation-sharing': {
+            latest: { en: 'English' },
+            v1: { en: 'English' }
+        },
+        'consultation-terms': {
+            latest: { en: 'English' },
+            v1: { en: 'English' }
+        },
+        'consultation-privacy': {
+            latest: { en: 'English' },
+            v1: { en: 'English' }
         }
     };
 
@@ -219,7 +232,7 @@
     // ── Link interception (universal router) ──────────────────────────
 
     // All internal links use hash format: #legal/{doc}?version=v1&variant=apple
-    var HASH_RE = /^#legal\/(terms|privacy|cookies)/;
+    var HASH_RE = /^#legal\/(consultation-sharing|consultation-terms|consultation-privacy|terms|privacy|cookies)/;
 
     function wireLinks(el) {
         el.addEventListener('click', function (e) {

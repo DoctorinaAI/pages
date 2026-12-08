@@ -50,7 +50,7 @@ const ALLOWED_TAGS = new Set([
 // ── Link classification ─────────────────────────────────────────────────────
 
 // pages.doctorina.com/legal/ links that SHOULD be hash-based
-const PAGES_LEGAL_RE = /^https?:\/\/pages\.doctorina\.com\/legal\/(terms|privacy|cookies)/;
+const PAGES_LEGAL_RE = /^https?:\/\/pages\.doctorina\.com\/legal\/(consultation-sharing|consultation-terms|consultation-privacy|terms|privacy|cookies)/;
 
 /**
  * Convert a full pages.doctorina.com/legal/ URL to hash format.
@@ -59,7 +59,7 @@ const PAGES_LEGAL_RE = /^https?:\/\/pages\.doctorina\.com\/legal\/(terms|privacy
  */
 function suggestHashLink(href: string): string {
     const url = new URL(href);
-    const pathMatch = url.pathname.match(/\/legal\/(terms|privacy|cookies)\/?$/);
+    const pathMatch = url.pathname.match(/\/legal\/(consultation-sharing|consultation-terms|consultation-privacy|terms|privacy|cookies)\/?$/);
     if (!pathMatch) return href;
 
     const doc = pathMatch[1];
@@ -414,6 +414,18 @@ describe('Legal HTML content validation', () => {
             },
             cookies: {
                 latest: { en: 'English', es: 'Español', ru: 'Русский' },
+            },
+            'consultation-sharing': {
+                latest: { en: 'English' },
+                v1: { en: 'English' },
+            },
+            'consultation-terms': {
+                latest: { en: 'English' },
+                v1: { en: 'English' },
+            },
+            'consultation-privacy': {
+                latest: { en: 'English' },
+                v1: { en: 'English' },
             },
         };
 
