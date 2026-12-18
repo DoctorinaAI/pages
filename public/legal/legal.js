@@ -26,6 +26,11 @@
 
     // ── Catalog ────────────────────────────────────────────────────────
     // Available documents, versions, and locales (update when adding content)
+    var CONSULTATION_LOCALES = {
+        en: 'English', es: 'Español', ru: 'Русский',
+        pl: 'Polski', uk: 'Українська', be: 'Беларуская'
+    };
+
     var CATALOG = {
         terms: {
             latest: { en: 'English', es: 'Español', ru: 'Русский' },
@@ -39,20 +44,20 @@
             latest: { en: 'English', es: 'Español', ru: 'Русский' }
         },
         'consultation-sharing': {
-            latest: { en: 'English', es: 'Español', ru: 'Русский' },
-            v1: { en: 'English', es: 'Español', ru: 'Русский' }
+            latest: CONSULTATION_LOCALES,
+            v1: CONSULTATION_LOCALES
         },
         'consultation-terms': {
-            latest: { en: 'English', es: 'Español', ru: 'Русский' },
-            v1: { en: 'English', es: 'Español', ru: 'Русский' }
+            latest: CONSULTATION_LOCALES,
+            v1: CONSULTATION_LOCALES
         },
         'consultation-privacy': {
-            latest: { en: 'English', es: 'Español', ru: 'Русский' },
-            v1: { en: 'English', es: 'Español', ru: 'Русский' }
+            latest: CONSULTATION_LOCALES,
+            v1: CONSULTATION_LOCALES
         },
         'consultation-refund': {
-            latest: { en: 'English', es: 'Español', ru: 'Русский' },
-            v1: { en: 'English', es: 'Español', ru: 'Русский' }
+            latest: CONSULTATION_LOCALES,
+            v1: CONSULTATION_LOCALES
         }
     };
 
@@ -361,7 +366,9 @@
                 if (_isNavigation) {
                     var h1 = _el.querySelector('h1');
                     var target = h1 || _el;
-                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    if (typeof target.scrollIntoView === 'function') {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
                     _isNavigation = false;
                 }
             })

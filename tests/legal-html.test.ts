@@ -408,6 +408,10 @@ describe('Legal HTML content validation', () => {
 
     describe('CATALOG consistency', () => {
         // Mirror of CATALOG from legal.js (keep in sync)
+        const CONSULTATION_LOCALES = {
+            en: 'English', es: 'Español', ru: 'Русский',
+            pl: 'Polski', uk: 'Українська', be: 'Беларуская',
+        };
         const CATALOG: Record<string, Record<string, Record<string, string>>> = {
             terms: {
                 latest: { en: 'English', es: 'Español', ru: 'Русский' },
@@ -421,20 +425,20 @@ describe('Legal HTML content validation', () => {
                 latest: { en: 'English', es: 'Español', ru: 'Русский' },
             },
             'consultation-sharing': {
-                latest: { en: 'English', es: 'Español', ru: 'Русский' },
-                v1: { en: 'English', es: 'Español', ru: 'Русский' },
+                latest: CONSULTATION_LOCALES,
+                v1: CONSULTATION_LOCALES,
             },
             'consultation-terms': {
-                latest: { en: 'English', es: 'Español', ru: 'Русский' },
-                v1: { en: 'English', es: 'Español', ru: 'Русский' },
+                latest: CONSULTATION_LOCALES,
+                v1: CONSULTATION_LOCALES,
             },
             'consultation-privacy': {
-                latest: { en: 'English', es: 'Español', ru: 'Русский' },
-                v1: { en: 'English', es: 'Español', ru: 'Русский' },
+                latest: CONSULTATION_LOCALES,
+                v1: CONSULTATION_LOCALES,
             },
             'consultation-refund': {
-                latest: { en: 'English', es: 'Español', ru: 'Русский' },
-                v1: { en: 'English', es: 'Español', ru: 'Русский' },
+                latest: CONSULTATION_LOCALES,
+                v1: CONSULTATION_LOCALES,
             },
         };
 

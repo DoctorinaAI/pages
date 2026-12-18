@@ -288,20 +288,37 @@ describe('legal.js', () => {
       expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBe('Политика возврата средств');
     });
 
-    it.each(['consultation-terms', 'consultation-privacy', 'consultation-sharing', 'consultation-refund'])(
-      'loads %s v1 in Russian from the URL and offers all supported locales', async (doc) => {
-        (window as any).location.search = '?version=v1&locale=ru';
-        document.body.innerHTML = `<div data-legal-locale-selector></div><main data-legal="${doc}"></main>`;
-        global.fetch = mockFetch('<h1>Документ</h1>');
+    describe.each(['consultation-terms', 'consultation-privacy', 'consultation-sharing', 'consultation-refund'])(
+      '%s locale selection', (doc) => {
+        const locales = ['en', 'es', 'ru', 'pl', 'uk', 'be'];
+        it.each(['v1', 'latest'])('offers every consultation locale for %s', async (version) => {
+          (window as any).location.search = `?version=${version}&locale=ru`;
+          document.body.innerHTML = `<div data-legal-locale-selector></div><main data-legal="${doc}"></main>`;
+          global.fetch = mockFetch('<h1>Документ</h1>');
 
-        loadScript();
-        await flushPromises();
+          loadScript();
+          await flushPromises();
 
-        expect((global.fetch as any).mock.calls[0][0]).toContain(`/legal/content/${doc}/v1/ru.html`);
-        expect(Array.from(document.querySelectorAll('select option')).map(option => option.value)).toEqual(['en', 'es', 'ru']);
-        expect(document.documentElement.lang).toBe('ru');
+          expect(global.fetch).toHaveBeenCalledWith(`/legal/content/${doc}/${version}/ru.html`);
+          expect(Array.from(document.querySelectorAll('select option'), option => option.value)).toEqual(locales);
+          expect(document.documentElement.lang).toBe('ru');
+        });
       },
     );
+
+    it.each(['pl-PL', 'uk-UA', 'be-BY'])('loads the consultation translation for %s', async (locale) => {
+      (window as any).location.search = `?locale=${locale}`;
+      document.body.innerHTML = '<main data-legal="consultation-terms"></main>';
+      global.fetch = mockFetch('<h1>Terms</h1>');
+
+      loadScript();
+      await flushPromises();
+
+      const language = locale.split('-')[0];
+      expect(global.fetch).toHaveBeenCalledWith(`/legal/content/consultation-terms/latest/${language}.html`);
+      expect(document.documentElement.lang).toBe(language);
+    });
+
     it('should use programmatic locale over attribute', async () => {
       document.body.innerHTML = '<div data-legal="privacy" data-version="latest" data-locale="en"></div>';
       global.fetch = mockFetch('<h1>Política</h1>');
@@ -590,28 +607,28 @@ describe('legal.js', () => {
       expect(url).toContain('/legal/content/privacy/latest/');
     });
 
-    it('should navigate to a hyphenated document via #legal/consultation-terms', async () => {
-      document.body.innerHTML = '<div data-legal="consultation-sharing" data-version="latest"></div>';
+    it('keeps the language when following #legal/consultation-terms', async () => {
+      document.body.innerHTML = '<div data-legal="consultation-sharing" data-locale="pl"></div>';
       const fetchMock = mockFetch(
-        '<h1>What’s shared</h1><a href="#legal/consultation-terms">Consultation Terms</a>',
+        '<h1>Co udostępniamy</h1><a href="#legal/consultation-terms">Regulamin</a>',
       );
       global.fetch = fetchMock;
 
       loadScript();
       await flushPromises();
 
-      expect(fetchMock.mock.calls[0][0] as string).toContain('/legal/content/consultation-sharing/latest/');
+      expect(fetchMock).toHaveBeenCalledWith('/legal/content/consultation-sharing/latest/pl.html');
 
       fetchMock.mockClear();
-      fetchMock.mockResolvedValue({ ok: true, text: () => Promise.resolve('<h1>Terms</h1>') });
+      fetchMock.mockResolvedValue({ ok: true, text: () => Promise.resolve('<h1>Regulamin</h1>') });
 
       const link = document.querySelector('a[href="#legal/consultation-terms"]') as HTMLElement;
       link.click();
       await flushPromises();
 
       expect(fetchMock).toHaveBeenCalledTimes(1);
-      const url = fetchMock.mock.calls[0][0] as string;
-      expect(url).toContain('/legal/content/consultation-terms/latest/');
+      expect(fetchMock).toHaveBeenCalledWith('/legal/content/consultation-terms/latest/pl.html');
+      expect(document.querySelector('[data-legal] h1')?.textContent).toBe('Regulamin');
     });
 
     it('should handle #legal/ links with query params', async () => {

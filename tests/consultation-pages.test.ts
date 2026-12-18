@@ -14,6 +14,17 @@ const legalContent = (slug: string, locale: string) => {
 };
 
 const slugs = ['consultation-terms', 'consultation-privacy', 'consultation-sharing', 'consultation-refund'];
+const locales = ['en', 'es', 'ru', 'pl', 'uk', 'be'];
+
+// Translations can reorder legal references and times. The Polish payment
+// example quotes the price once, while other locales quote it in two languages.
+const contentBlocks = (doc: Document) =>
+  Array.from(doc.querySelectorAll('h1, h2, p, li, th, td'), block => ({
+    tag: block.tagName,
+    section: block.textContent.match(/^\d+\.\d+\./)?.[0],
+    numbers: new Set(block.textContent.match(/\d{2}:\d{2}–\d{2}:\d{2}|\d+/g) ?? []),
+    links: Array.from(block.querySelectorAll('a'), link => link.getAttribute('href')),
+  }));
 
 describe('consultation legal pages', () => {
   it.each(slugs)(
@@ -27,23 +38,18 @@ describe('consultation legal pages', () => {
     },
   );
 
-  it.each(slugs)('%s has complete English, Spanish and Russian content', (slug) => {
-    const english = legalContent(slug, 'en');
-    const headings = english.querySelectorAll('h2').length;
-    const paragraphs = english.querySelectorAll('p').length;
-    const numbers = english.body.textContent?.match(/\d+/g);
-    for (const locale of ['en', 'es', 'ru']) {
+  it.each(slugs)('%s preserves structure, numbers and links across locales', (slug) => {
+    const english = contentBlocks(legalContent(slug, 'en'));
+    for (const locale of locales) {
       const doc = legalContent(slug, locale);
       expect(doc.querySelector('h1')?.textContent?.trim()).toBeTruthy();
-      expect(doc.querySelectorAll('h2')).toHaveLength(headings);
-      expect(doc.querySelectorAll('p')).toHaveLength(paragraphs);
-      expect(doc.body.textContent?.match(/\d+/g)).toEqual(numbers);
+      expect(contentBlocks(doc), locale).toEqual(english);
       expect(doc.body.textContent).not.toContain('8 December 2026');
     }
   });
 
   it.each(slugs)('%s latest and v1 contain the same pre-release copy in every locale', (slug) => {
-    for (const locale of ['en', 'es', 'ru']) {
+    for (const locale of locales) {
       const latest = readFileSync(join(__dirname, '..', 'public', 'legal', 'content', slug, 'latest', `${locale}.html`), 'utf8');
       const v1 = readFileSync(join(__dirname, '..', 'public', 'legal', 'content', slug, 'v1', `${locale}.html`), 'utf8');
       expect(v1).toBe(latest);
@@ -56,11 +62,11 @@ describe('consultation legal pages', () => {
     }
   });
 
-  it('links the refund policy to the consultation terms and preserves the purchase table', () => {
-    for (const locale of ['en', 'es', 'ru']) {
-      const doc = legalContent('consultation-refund', locale);
-      expect(doc.querySelector('a[href="#legal/consultation-terms"]')).not.toBeNull();
-      expect(doc.querySelectorAll('table tr')).toHaveLength(5);
-    }
+  it.each(locales)('preserves refund links and the purchase table in %s', (locale) => {
+    const doc = legalContent('consultation-refund', locale);
+    expect(doc.querySelector('a[href="#legal/consultation-terms"]')).not.toBeNull();
+    expect(doc.querySelector('a[href="mailto:refunds@doctorina.com"]')?.textContent).toBe('refunds@doctorina.com');
+    expect(doc.body.innerHTML).not.toContain('/legal/dna-refunds');
+    expect(doc.querySelectorAll('table tr')).toHaveLength(5);
   });
 });
