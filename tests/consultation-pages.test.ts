@@ -62,6 +62,19 @@ describe('consultation legal pages', () => {
     }
   });
 
+  it.each([
+    ['en', 'Spanish'],
+    ['es', 'español'],
+    ['ru', 'испанском'],
+    ['pl', 'hiszpańskim'],
+    ['uk', 'іспанською'],
+    ['be', 'іспанскай'],
+  ])('lists the published Spanish terms in clause 3.4 for %s', (locale, spanishName) => {
+    const clause = Array.from(legalContent('consultation-terms', locale).querySelectorAll('p'))
+      .find(paragraph => paragraph.textContent.trim().startsWith('3.4.'));
+    expect(clause?.textContent).toContain(spanishName);
+  });
+
   it.each(locales)('preserves refund links and the purchase table in %s', (locale) => {
     const doc = legalContent('consultation-refund', locale);
     expect(doc.querySelector('a[href="#legal/consultation-terms"]')).not.toBeNull();
