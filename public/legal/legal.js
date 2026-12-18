@@ -39,16 +39,23 @@
             latest: { en: 'English', es: 'Español', ru: 'Русский' }
         },
         'consultation-sharing': {
-            latest: { en: 'English' },
-            v1: { en: 'English' }
+            latest: { en: 'English', es: 'Español', ru: 'Русский' },
+            v1: { en: 'English' },
+            v2: { en: 'English', es: 'Español', ru: 'Русский' }
         },
         'consultation-terms': {
-            latest: { en: 'English' },
-            v1: { en: 'English' }
+            latest: { en: 'English', es: 'Español', ru: 'Русский' },
+            v1: { en: 'English' },
+            v2: { en: 'English', es: 'Español', ru: 'Русский' }
         },
         'consultation-privacy': {
-            latest: { en: 'English' },
-            v1: { en: 'English' }
+            latest: { en: 'English', es: 'Español', ru: 'Русский' },
+            v1: { en: 'English' },
+            v2: { en: 'English', es: 'Español', ru: 'Русский' }
+        },
+        'consultation-refund': {
+            latest: { en: 'English', es: 'Español', ru: 'Русский' },
+            v1: { en: 'English', es: 'Español', ru: 'Русский' }
         }
     };
 
@@ -232,7 +239,7 @@
     // ── Link interception (universal router) ──────────────────────────
 
     // All internal links use hash format: #legal/{doc}?version=v1&variant=apple
-    var HASH_RE = /^#legal\/(consultation-sharing|consultation-terms|consultation-privacy|terms|privacy|cookies)/;
+    var HASH_RE = /^#legal\/(consultation-sharing|consultation-terms|consultation-privacy|consultation-refund|terms|privacy|cookies)(?:\?|$)/;
 
     function wireLinks(el) {
         el.addEventListener('click', function (e) {
@@ -344,6 +351,15 @@
                 }
                 populateSelector();
                 document.documentElement.lang = _locale;
+
+                if (_el.hasAttribute('data-localize-title')) {
+                    var pageHeading = _el.querySelector('h1');
+                    if (pageHeading) {
+                        document.title = pageHeading.textContent.trim() + ' - Doctorina';
+                        var description = document.querySelector('meta[name="description"]');
+                        if (description) description.setAttribute('content', pageHeading.textContent.trim());
+                    }
+                }
 
                 if (_isNavigation) {
                     var h1 = _el.querySelector('h1');

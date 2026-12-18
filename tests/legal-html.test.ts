@@ -50,7 +50,7 @@ const ALLOWED_TAGS = new Set([
 // ── Link classification ─────────────────────────────────────────────────────
 
 // pages.doctorina.com/legal/ links that SHOULD be hash-based
-const PAGES_LEGAL_RE = /^https?:\/\/pages\.doctorina\.com\/legal\/(consultation-sharing|consultation-terms|consultation-privacy|terms|privacy|cookies)/;
+const PAGES_LEGAL_RE = /^https?:\/\/pages\.doctorina\.com\/legal\/(consultation-sharing|consultation-terms|consultation-privacy|consultation-refund|terms|privacy|cookies)/;
 
 /**
  * Convert a full pages.doctorina.com/legal/ URL to hash format.
@@ -59,7 +59,7 @@ const PAGES_LEGAL_RE = /^https?:\/\/pages\.doctorina\.com\/legal\/(consultation-
  */
 function suggestHashLink(href: string): string {
     const url = new URL(href);
-    const pathMatch = url.pathname.match(/\/legal\/(consultation-sharing|consultation-terms|consultation-privacy|terms|privacy|cookies)\/?$/);
+    const pathMatch = url.pathname.match(/\/legal\/(consultation-sharing|consultation-terms|consultation-privacy|consultation-refund|terms|privacy|cookies)\/?$/);
     if (!pathMatch) return href;
 
     const doc = pathMatch[1];
@@ -254,6 +254,10 @@ describe('Legal HTML content validation', () => {
         const ALLOWED_EXTERNAL = [
             /^mailto:/,
         ];
+        const CONSULTATION_EXTERNAL = new Set([
+            'https://www.gov.pl/web/rpp',
+            'https://reportaproblem.apple.com',
+        ]);
 
         for (const file of htmlFiles) {
             const name = label(file);
@@ -271,6 +275,7 @@ describe('Legal HTML content validation', () => {
 
                     // Allowed protocols
                     if (ALLOWED_EXTERNAL.some(re => re.test(href))) return;
+                    if (name.startsWith('consultation-') && CONSULTATION_EXTERNAL.has(href)) return;
 
                     // Internal legal links caught by the other test — flag here too
                     if (PAGES_LEGAL_RE.test(href)) {
@@ -416,16 +421,23 @@ describe('Legal HTML content validation', () => {
                 latest: { en: 'English', es: 'Español', ru: 'Русский' },
             },
             'consultation-sharing': {
-                latest: { en: 'English' },
+                latest: { en: 'English', es: 'Español', ru: 'Русский' },
                 v1: { en: 'English' },
+                v2: { en: 'English', es: 'Español', ru: 'Русский' },
             },
             'consultation-terms': {
-                latest: { en: 'English' },
+                latest: { en: 'English', es: 'Español', ru: 'Русский' },
                 v1: { en: 'English' },
+                v2: { en: 'English', es: 'Español', ru: 'Русский' },
             },
             'consultation-privacy': {
-                latest: { en: 'English' },
+                latest: { en: 'English', es: 'Español', ru: 'Русский' },
                 v1: { en: 'English' },
+                v2: { en: 'English', es: 'Español', ru: 'Русский' },
+            },
+            'consultation-refund': {
+                latest: { en: 'English', es: 'Español', ru: 'Русский' },
+                v1: { en: 'English', es: 'Español', ru: 'Русский' },
             },
         };
 
