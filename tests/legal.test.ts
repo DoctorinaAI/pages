@@ -272,6 +272,36 @@ describe('legal.js', () => {
   // ── Locale resolution ────────────────────────────────────────────
 
   describe('locale resolution', () => {
+    it('updates consultation page metadata when switching languages', async () => {
+      document.head.innerHTML = '<meta name="description" content="English">';
+      document.body.innerHTML = '<main data-legal="consultation-refund" data-localize-title></main>';
+      const fetchMock = mockFetch('<h1>Refund and Cancellation Policy</h1>');
+      global.fetch = fetchMock;
+
+      loadScript();
+      await flushPromises();
+      fetchMock.mockResolvedValue({ ok: true, text: () => Promise.resolve('<h1>Политика возврата средств</h1>') });
+      (window as any).DocLegal.setLocale('ru');
+      await flushPromises();
+
+      expect(document.title).toBe('Политика возврата средств - Doctorina');
+      expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBe('Политика возврата средств');
+    });
+
+    it.each(['consultation-terms', 'consultation-privacy', 'consultation-sharing', 'consultation-refund'])(
+      'loads %s v1 in Russian from the URL and offers all supported locales', async (doc) => {
+        (window as any).location.search = '?version=v1&locale=ru';
+        document.body.innerHTML = `<div data-legal-locale-selector></div><main data-legal="${doc}"></main>`;
+        global.fetch = mockFetch('<h1>Документ</h1>');
+
+        loadScript();
+        await flushPromises();
+
+        expect((global.fetch as any).mock.calls[0][0]).toContain(`/legal/content/${doc}/v1/ru.html`);
+        expect(Array.from(document.querySelectorAll('select option')).map(option => option.value)).toEqual(['en', 'es', 'ru']);
+        expect(document.documentElement.lang).toBe('ru');
+      },
+    );
     it('should use programmatic locale over attribute', async () => {
       document.body.innerHTML = '<div data-legal="privacy" data-version="latest" data-locale="en"></div>';
       global.fetch = mockFetch('<h1>Política</h1>');
