@@ -23,8 +23,10 @@ That's it. The script auto-initializes, detects the user's language, and loads t
 | Doctor Consultation: What’s Shared      | `consultation-sharing` | `/legal/consultation-sharing` |
 | Terms of the Remote Doctor Consultation | `consultation-terms`   | `/legal/consultation-terms`   |
 | Doctor Consultation Privacy Notice      | `consultation-privacy` | `/legal/consultation-privacy` |
+| Doctor Consultation Refund Policy        | `consultation-refund`  | `/legal/consultation-refund`  |
 
 The doctor consultation documents are linked from the consent under the Purchase button of the consultation paywall in the Doctorina app.
+All four consultation pages are available in English (`en`), Spanish (`es`), Russian (`ru`), Polish (`pl`), Ukrainian (`uk`), and Belarusian (`be`). Until release, update `v1` and `latest` in place with the same content.
 
 ## Versions
 

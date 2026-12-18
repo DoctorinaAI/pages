@@ -26,6 +26,11 @@
 
     // ── Catalog ────────────────────────────────────────────────────────
     // Available documents, versions, and locales (update when adding content)
+    var CONSULTATION_LOCALES = {
+        en: 'English', es: 'Español', ru: 'Русский',
+        pl: 'Polski', uk: 'Українська', be: 'Беларуская'
+    };
+
     var CATALOG = {
         terms: {
             latest: { en: 'English', es: 'Español', ru: 'Русский' },
@@ -39,16 +44,20 @@
             latest: { en: 'English', es: 'Español', ru: 'Русский' }
         },
         'consultation-sharing': {
-            latest: { en: 'English' },
-            v1: { en: 'English' }
+            latest: CONSULTATION_LOCALES,
+            v1: CONSULTATION_LOCALES
         },
         'consultation-terms': {
-            latest: { en: 'English' },
-            v1: { en: 'English' }
+            latest: CONSULTATION_LOCALES,
+            v1: CONSULTATION_LOCALES
         },
         'consultation-privacy': {
-            latest: { en: 'English' },
-            v1: { en: 'English' }
+            latest: CONSULTATION_LOCALES,
+            v1: CONSULTATION_LOCALES
+        },
+        'consultation-refund': {
+            latest: CONSULTATION_LOCALES,
+            v1: CONSULTATION_LOCALES
         }
     };
 
@@ -232,7 +241,7 @@
     // ── Link interception (universal router) ──────────────────────────
 
     // All internal links use hash format: #legal/{doc}?version=v1&variant=apple
-    var HASH_RE = /^#legal\/(consultation-sharing|consultation-terms|consultation-privacy|terms|privacy|cookies)/;
+    var HASH_RE = /^#legal\/(consultation-sharing|consultation-terms|consultation-privacy|consultation-refund|terms|privacy|cookies)(?:\?|$)/;
 
     function wireLinks(el) {
         el.addEventListener('click', function (e) {
@@ -345,10 +354,21 @@
                 populateSelector();
                 document.documentElement.lang = _locale;
 
+                if (_el.hasAttribute('data-localize-title')) {
+                    var pageHeading = _el.querySelector('h1');
+                    if (pageHeading) {
+                        document.title = pageHeading.textContent.trim() + ' - Doctorina';
+                        var description = document.querySelector('meta[name="description"]');
+                        if (description) description.setAttribute('content', pageHeading.textContent.trim());
+                    }
+                }
+
                 if (_isNavigation) {
                     var h1 = _el.querySelector('h1');
                     var target = h1 || _el;
-                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    if (typeof target.scrollIntoView === 'function') {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
                     _isNavigation = false;
                 }
             })
