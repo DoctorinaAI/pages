@@ -42,6 +42,14 @@ describe('consultation legal pages', () => {
     }
   });
 
+  it.each(slugs)('%s latest and v1 contain the same pre-release copy in every locale', (slug) => {
+    for (const locale of ['en', 'es', 'ru']) {
+      const latest = readFileSync(join(__dirname, '..', 'public', 'legal', 'content', slug, 'latest', `${locale}.html`), 'utf8');
+      const v1 = readFileSync(join(__dirname, '..', 'public', 'legal', 'content', slug, 'v1', `${locale}.html`), 'utf8');
+      expect(v1).toBe(latest);
+    }
+  });
+
   it('states the new automatic consultation refund condition in both policies', () => {
     for (const slug of ['consultation-terms', 'consultation-refund']) {
       expect(legalContent(slug, 'en').body.textContent).toContain('within 26 hours');

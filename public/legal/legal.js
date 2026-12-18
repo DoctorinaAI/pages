@@ -40,18 +40,15 @@
         },
         'consultation-sharing': {
             latest: { en: 'English', es: 'Español', ru: 'Русский' },
-            v1: { en: 'English' },
-            v2: { en: 'English', es: 'Español', ru: 'Русский' }
+            v1: { en: 'English', es: 'Español', ru: 'Русский' }
         },
         'consultation-terms': {
             latest: { en: 'English', es: 'Español', ru: 'Русский' },
-            v1: { en: 'English' },
-            v2: { en: 'English', es: 'Español', ru: 'Русский' }
+            v1: { en: 'English', es: 'Español', ru: 'Русский' }
         },
         'consultation-privacy': {
             latest: { en: 'English', es: 'Español', ru: 'Русский' },
-            v1: { en: 'English' },
-            v2: { en: 'English', es: 'Español', ru: 'Русский' }
+            v1: { en: 'English', es: 'Español', ru: 'Русский' }
         },
         'consultation-refund': {
             latest: { en: 'English', es: 'Español', ru: 'Русский' },

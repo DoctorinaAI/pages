@@ -26,7 +26,7 @@ That's it. The script auto-initializes, detects the user's language, and loads t
 | Doctor Consultation Refund Policy        | `consultation-refund`  | `/legal/consultation-refund`  |
 
 The doctor consultation documents are linked from the consent under the Purchase button of the consultation paywall in the Doctorina app.
-The `latest` consultation pages are available in English, Spanish, and Russian. Existing consultation `v1` URLs remain English-only; the revised sharing, terms, and privacy documents are published as `v2`, while the new refund policy starts at `v1`.
+The `latest` and `v1` consultation pages are available in English, Spanish, and Russian. The consultation feature has not been released yet, so the existing `v1` sharing, terms, and privacy documents are updated in place; the new refund policy starts at `v1`.
 
 ## Versions
 
