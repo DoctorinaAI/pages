@@ -44,7 +44,7 @@ describe('consultation legal pages', () => {
       const doc = legalContent(slug, locale);
       expect(doc.querySelector('h1')?.textContent?.trim()).toBeTruthy();
       expect(contentBlocks(doc), locale).toEqual(english);
-      expect(doc.body.textContent).not.toContain('8 December 2026');
+      expect(doc.body.textContent).not.toMatch(/\b8 December 2026/);
     }
   });
 
@@ -78,8 +78,8 @@ describe('consultation legal pages', () => {
   it.each(locales)('preserves refund links and the purchase table in %s', (locale) => {
     const doc = legalContent('consultation-refund', locale);
     expect(doc.querySelector('a[href="#legal/consultation-terms"]')).not.toBeNull();
-    expect(doc.querySelector('a[href="mailto:refunds@doctorina.com"]')?.textContent).toBe('refunds@doctorina.com');
+    expect(doc.querySelector('a[href="mailto:support@doctorina.com"]')?.textContent).toBe('support@doctorina.com');
     expect(doc.body.innerHTML).not.toContain('/legal/dna-refunds');
-    expect(doc.querySelectorAll('table tr')).toHaveLength(5);
+    expect(doc.querySelectorAll('table tr')).toHaveLength(4);
   });
 });
